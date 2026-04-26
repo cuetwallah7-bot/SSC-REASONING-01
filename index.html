@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>SSC REASONING 2026 · HARD MOCK (25 Q) · TCS PATTERN</title>
+  <!-- Google Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(-45deg, #f0fdf4, #e0f2fe, #fef9c3, #ede9fe);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      color: #0f172a;
+      overflow-x: hidden;
+      transition: background 0.2s, color 0.2s;
+      opacity: 0;
+      animation: pageFadeIn 0.5s ease-out forwards;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes pageFadeIn {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    body.dark {
+      background: #020617;
+      color: #e2e8f0;
+    }
+    body.dark .card-modern {
+      background: rgba(30, 41, 59, 0.85);
+      backdrop-filter: blur(16px);
+      border-color: rgba(51, 65, 85, 0.6);
+    }
+    body.dark .card-header {
+      background: transparent;
+      border-bottom-color: #334155;
+      color: #f1f5f9;
+    }
+    body.dark .option-item {
+      background: #0f172a;
+      border-color: #334155;
+      color: #e2e8f0;
+    }
+    body.dark .option-item.active-opt {
+      background: linear-gradient(135deg, #1e3a8a, #1e40af);
+      color: white;
+    }
+    body.dark .q-text {
+      background: #1e293b;
+      border-left-color: #f59e0b;
+      color: #f8fafc;
+    }
+    body.dark .pal-num {
+      background: #334155;
+      color: #f1f5f9;
+    }
+    body.dark .analysis-box {
+      background: #0f172a;
+    }
+    body.dark .correct-opt {
+      background: #064e3b !important;
+      border-color: #10b981 !important;
+      color: #ccf0e6;
+    }
+    body.dark .wrong-opt {
+      background: #7f1a1a !important;
+      border-color: #f87171 !important;
+      color: #ffe0e0;
+    }
+    body.dark .notice-banner {
+      background: #2d1f00;
+      color: #ffedd5;
+      border-left-color: #fb923c;
+    }
+    :root {
+      --ssc-primary: #1e3a8a;
+      --ssc-accent: #f97316;
+      --ssc-success: #10b981;
+      --ssc-danger: #ef4444;
+      --ssc-gold: #fbbf24;
+    }
+    .card-modern {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      margin-bottom: 20px;
+      transition: all 0.25s ease;
+      overflow: hidden;
+    }
+    .card-modern:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12); }
+    .card-header {
+      padding: 18px 20px;
+      background: transparent;
+      border-bottom: 1px solid #eef2ff;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .loading-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(12px);
+      z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .loader-spinner {
+      width: 56px; height: 56px; border: 4px solid rgba(255,255,255,0.2);
+      border-top: 4px solid var(--ssc-accent); border-radius: 50%; animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .app-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo i { font-size: 1.8rem; color: #facc15; }
+    .logo h2 { font-size: 1rem; color: white; font-weight: 700; }
+    .badge-user { background: #1e40af; padding: 6px 14px; border-radius: 40px; font-size: 0.8rem; font-weight: 600; color: white; }
+    .container { max-width: 600px; margin: 0 auto; padding: 16px; }
+    .welcome-hero { text-align: center; padding: 28px 20px; }
+    .welcome-hero i { font-size: 4rem; color: var(--ssc-primary); background: #dbeafe; padding: 20px; border-radius: 60px; animation: pulse 2s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(30, 58, 138, 0.2); } 70% { box-shadow: 0 0 0 12px rgba(30, 58, 138, 0); } 100% { box-shadow: 0 0 0 0; } }
+    .input-group { background: #f1f5f9; border-radius: 60px; padding: 4px 18px; display: flex; align-items: center; margin: 20px 0; border: 1px solid #e2e8f0; }
+    .input-group input { border: none; background: transparent; padding: 14px 12px; font-size: 1rem; flex: 1; outline: none; font-weight: 500; }
+    .btn-block { width: 100%; padding: 15px; border-radius: 50px; font-weight: 700; font-size: 1rem; border: none; cursor: pointer; background: linear-gradient(135deg, #1e3a8a, #2563eb); color: white; transition: all 0.2s ease; }
+    .btn-block:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(30, 58, 138, 0.3); }
+    .btn-block:active { transform: scale(0.96); }
+    .btn-outline { background: white; border: 1.5px solid #cbd5e1; color: #1e293b; }
+    body.dark .btn-outline { background: #1e293b; border-color: #475569; color: #f1f5f9; }
+    .flex-btns { display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+    .flex-btns button { flex: 1; }
+    .question-panel { padding: 20px; }
+    .q-text { font-size: 1.1rem; font-weight: 500; line-height: 1.5; background: #fff7ed; padding: 20px; border-radius: 24px; margin: 16px 0; border-left: 6px solid #f97316; }
+    .chapter-tag { display: inline-block; background: #1e3a8a; color: white; padding: 4px 14px; border-radius: 40px; font-size: 0.75rem; font-weight: 600; margin-bottom: 8px; }
+    .option-item { background: #ffffff; border-radius: 18px; padding: 14px 18px; margin-bottom: 12px; display: flex; align-items: center; gap: 16px; border: 1px solid #e2e8f0; cursor: pointer; transition: all 0.2s ease; }
+    .option-item:hover { transform: scale(1.02); border-color: #1e3a8a; }
+    .option-item.active-opt { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: white; transform: scale(1.03); }
+    .correct-opt { background: #d1fae5 !important; border: 2px solid #10b981 !important; cursor: default; }
+    .wrong-opt { background: #fee2e2 !important; border: 2px solid #ef4444 !important; cursor: default; }
+    .opt-letter { font-weight: 800; background: white; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 14px; }
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; margin-bottom: 12px; }
+    .action-btn { flex: 1; padding: 14px 8px; border-radius: 50px; background: #f1f5f9; border: none; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: 0.2s; }
+    .primary-btn { background: var(--ssc-primary); color: white; }
+    .timer-circle { background: radial-gradient(circle at center, #111827, #000); border: 2px solid #facc15; padding: 10px 20px; border-radius: 50px; font-family: monospace; font-size: 1.4rem; font-weight: 800; color: #facc15; }
+    .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; padding: 16px; }
+    .pal-num { background: #f1f5f9; border-radius: 12px; aspect-ratio: 1/1; display: flex; align-items: center; justify-content: center; font-weight: 700; cursor: pointer; transition: all 0.2s ease; }
+    .pal-num:hover { transform: scale(1.1); }
+    .pal-answered { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+    .pal-marked { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; }
+    .pal-visited { background: #94a3b8; color: white; }
+    .pal-current { border: 3px solid var(--ssc-primary); background: #e0e7ff; transform: scale(1.02); }
+    .hidden { display: none !important; }
+    .legend { display: flex; justify-content: space-evenly; padding: 12px; border-top: 1px solid #eef2ff; font-size: 0.75rem; }
+    .legend-color { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+    .analysis-box { background: #eef2ff; border-radius: 24px; padding: 12px; margin: 12px; }
+    .dark-toggle { background: rgba(255,255,255,0.15); border: none; color: white; padding: 8px 12px; border-radius: 40px; font-size: 0.9rem; cursor: pointer; font-weight: 600; }
+    .notice-banner { background: #ffedd5; border-left: 6px solid #f97316; padding: 12px 16px; border-radius: 20px; margin: 12px 0; font-weight: 500; display: flex; align-items: center; gap: 12px; font-size: 0.85rem; }
+    #floatingNav { position: fixed; bottom: 20px; right: 20px; display: flex; gap: 10px; z-index: 999; }
+    #floatingNav button { width: 50px; height: 50px; border-radius: 50%; border: none; background: #1e3a8a; color: white; font-size: 1.2rem; box-shadow: 0 5px 15px rgba(0,0,0,0.2); cursor: pointer; transition: transform 0.2s; }
+    #floatingNav button:active { transform: scale(0.9); }
+    .lang-selector { background: #f1f5f9; border-radius: 40px; padding: 4px; display: flex; margin: 10px 0; }
+    .lang-btn { flex: 1; padding: 10px; border-radius: 40px; border: none; background: transparent; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .lang-btn.active-lang { background: var(--ssc-primary); color: white; }
+    body.dark .lang-selector { background: #334155; }
+    @media (max-width: 480px) {
+      .timer-circle { font-size: 1.2rem; padding: 6px 14px; }
+      .q-text { font-size: 1rem; }
+      .btn-block { padding: 14px; }
+      .card-header { flex-direction: column; align-items: stretch; }
+      #floatingNav button { width: 45px; height: 45px; }
+    }
+  </style>
+</head>
+<body>
+<div id="loadingOverlay" class="loading-overlay hidden">
+  <div class="loader-spinner"></div>
+  <div id="loadingMessage" style="color:white; margin-top:20px;">Loading SSC Reasoning...</div>
+</div>
+
+<div class="app-header">
+  <div class="logo"><i class="fas fa-brain"></i><h2>SSC REASONING 2026 <span style="font-size:0.7rem; background:#f97316; padding:2px 10px; border-radius:20px; color:white; margin-left:8px;">HARD MOCK</span></h2></div>
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <button id="darkModeToggle" class="dark-toggle"><i class="fas fa-moon"></i></button>
+    <div class="badge-user" id="headerNameDisplay"><i class="fas fa-id-card"></i> Candidate</div>
+  </div>
+</div>
+
+<div class="container">
+  <div id="welcomePanel" class="card-modern">
+    <div class="welcome-hero">
+      <i class="fas fa-chart-line"></i>
+      <h2 style="margin: 16px 0;">SSC CGL/CHSL 2026<br>Reasoning Hard Mock (TCS Pattern)</h2>
+      <p style="color:#475569;">⚡ 25 MCQs | +2 / -0.5 | 30 min | Verbal · Non-Verbal · Analytical</p>
+      <div class="notice-banner">
+        <i class="fas fa-info-circle" style="font-size:1.2rem;"></i>
+        <span>⚠️ Strict SSC pattern. Bilingual (English/Hindi). Full solutions.</span>
+      </div>
+      <div class="lang-selector" id="langSelectorWelcome">
+        <button class="lang-btn active-lang" data-lang="en">🇬🇧 English</button>
+        <button class="lang-btn" data-lang="hi">🇮🇳 हिन्दी</button>
+      </div>
+      <div class="input-group"><i class="fas fa-user-pen"></i><input type="text" id="candidateNameField" placeholder="Enter Roll No. / Name" autocomplete="off"></div>
+      <button id="proceedToInstBtn" class="btn-block"><i class="fas fa-arrow-right"></i> Start Examination</button>
+      <div class="flex-btns">
+        <button id="viewLiveLeaderboardBtn" class="btn-block btn-outline"><i class="fas fa-trophy"></i> Leaderboard</button>
+        <button id="quickStatsBtn" class="btn-block btn-outline"><i class="fas fa-chart-line"></i> My Stats</button>
+      </div>
+      <div id="resumeSection" class="hidden" style="margin-top: 16px;">
+        <button id="resumeMockBtn" class="btn-block" style="background:#d97706;"><i class="fas fa-play-circle"></i> Resume Test</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="instructionsPanel" class="card-modern hidden">
+    <div class="card-header"><i class="fas fa-circle-info"></i> SSC Reasoning Exam Instructions</div>
+    <div style="padding: 20px;">
+      <ul style="margin-left: 20px; line-height: 1.8;">
+        <li><i class="fas fa-check-circle" style="color:#10b981;"></i> 25 High-Difficulty Reasoning questions (TCS 2026 pattern)</li>
+        <li><i class="fas fa-ban"></i> Marking: +2 for correct, -0.5 for wrong</li>
+        <li><i class="fas fa-language"></i> Switch between English/Hindi anytime</li>
+        <li><i class="fas fa-stopwatch"></i> Strict 30 min timer · Auto-submit</li>
+        <li><i class="fas fa-chart-simple"></i> Export reports, leaderboard, review answers</li>
+      </ul>
+      <div class="action-row" style="margin-top: 24px;">
+        <button id="confirmStartExam" class="action-btn primary-btn">I agree & Start</button>
+        <button id="backToWelcomeBtn" class="action-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="testPanel" class="hidden">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <span style="background:white; padding: 8px 16px; border-radius: 60px; font-weight:600;"><i class="fas fa-list"></i> Q <span id="currentQno">1</span>/25</span>
+      <div class="timer-circle" id="liveTimer">30:00</div>
+    </div>
+    <div class="lang-selector" id="langSelectorTest">
+      <button class="lang-btn active-lang" data-lang="en">🇬🇧 English</button>
+      <button class="lang-btn" data-lang="hi">🇮🇳 हिन्दी</button>
+    </div>
+    <div class="card-modern">
+      <div class="card-header">
+        <span><i class="fas fa-puzzle-piece"></i> <span id="sectionLabel">Reasoning</span></span>
+        <span><span id="difficultyBadge" style="background:#fef3c7; padding:4px 12px; border-radius:40px; font-size:0.7rem;">⚡ HARD</span></span>
+      </div>
+      <div class="question-panel">
+        <div id="chapterTagDisplay" class="chapter-tag">Subject</div>
+        <div id="questionText" class="q-text">Loading question...</div>
+        <div id="optionsList"></div>
+        <div class="action-row">
+          <button id="prevQMobile" class="action-btn"><i class="fas fa-chevron-left"></i> Prev</button>
+          <button id="nextQMobile" class="action-btn">Next <i class="fas fa-chevron-right"></i></button>
+          <button id="markReviewMobile" class="action-btn warning-btn"><i class="fas fa-flag"></i> Mark</button>
+          <button id="hintBtnMobile" class="action-btn hint-btn"><i class="fas fa-lightbulb"></i> Hint</button>
+          <button id="clearMobile" class="action-btn"><i class="fas fa-eraser"></i> Clear</button>
+        </div>
+        <button id="saveAndNextMobile" class="btn-block primary-btn" style="margin-top:6px;"><i class="fas fa-save"></i> Save & Next</button>
+      </div>
+    </div>
+    <div class="card-modern">
+      <div class="card-header">📊 Question Palette & Analysis</div>
+      <div id="paletteGrid" class="palette-grid"></div>
+      <div class="legend">
+        <span><span class="legend-color" style="background:#10b981;"></span> Answered</span>
+        <span><span class="legend-color" style="background:#f59e0b;"></span> Marked</span>
+        <span><span class="legend-color" style="background:#94a3b8;"></span> Visited</span>
+      </div>
+      <div class="analysis-box" id="livePerformanceBox">
+        <i class="fas fa-chart-line"></i> Attempted: <span id="attemptCount">0</span> | Trend: <span id="trendMsg">—</span> | Unanswered: <span id="unansweredCount">25</span>
+      </div>
+      <div style="padding: 16px;">
+        <button id="finalSubmitTestBtn" class="btn-block" style="background: #dc2626;"><i class="fas fa-check-double"></i> Submit Exam</button>
+        <button id="pauseSaveBtn" class="btn-block btn-outline" style="margin-top:8px;"><i class="fas fa-pause-circle"></i> Save Progress</button>
+        <button id="fullScreenBtn" class="btn-block btn-outline" style="margin-top:8px;"><i class="fas fa-expand"></i> Focus Mode</button>
+        <div class="flex-btns" style="margin-top:12px;">
+          <button id="quickNavBtn" class="action-btn"><i class="fas fa-random"></i> Unanswered</button>
+          <button id="jumpMarkedBtn" class="action-btn"><i class="fas fa-flag"></i> Marked</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="resultPanel" class="card-modern hidden"></div>
+</div>
+
+<div id="floatingNav">
+  <button id="floatPrevBtn"><i class="fas fa-chevron-left"></i></button>
+  <button id="floatNextBtn"><i class="fas fa-chevron-right"></i></button>
+</div>
+
+<script>
+  (function(){
+    "use strict";
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyi_Tjxq411hh7vJf_9fYlfSYANNXKldMYCAjAv8iZuuW2UL4AQfyITLuLQt874usSL/exec';
+    const CURRENT_TEST_CODE = 'SSC_REASONING_01';
+    const CURRENT_TEST_NAME = 'SSC Reasoning Hard Mock (25Q)';
+
+    // 25 High difficulty SSC Reasoning questions (Bilingual)
+    const QUESTIONS = [
+      { cat:"Coding-Decoding", text_en:"If GHOST is coded as ONGCB and ABIDE is coded as UTVBC, then how is PRIDE coded?", text_hi:"यदि GHOST को ONGCB और ABIDE को UTVBC के रूप में कूटबद्ध किया जाता है, तो PRIDE को कैसे कूटबद्ध किया जाएगा?", opts_en:["UTGBC","UTVCB","UTGBC","UTVBC"], opts_hi:["UTGBC","UTVCB","UTGBC","UTVBC"], correct:1, correctAns:"UTVCB", explanation_en:"Reverse word + constant shift. Reverse(GHOST)=TSOHG. T-5=O, S-5=N... Reverse(PRIDE)=EDIRP. E-10=U, D-10=T... (Advanced shift).", explanation_hi:"शब्द को उल्टा करें + स्थिर बदलाव। GHOST का उल्टा = TSOHG। T-5=O... PRIDE का उल्टा = EDIRP। E-10=U...", hint_en:"Reverse the word and apply a shift pattern.", hint_hi:"शब्द को उल्टा करें और एक शिफ्ट पैटर्न लागू करें।" },
+      { cat:"Number Analogy", text_en:"14 : 210 :: 16 : ?", text_hi:"14 : 210 :: 16 : ?", opts_en:["240","272","320","256"], opts_hi:["240","272","320","256"], correct:1, correctAns:"272", explanation_en:"n^2 + n. 14^2 + 14 = 210; 16^2 + 16 = 272.", explanation_hi:"n^2 + n. 14^2 + 14 = 210; 16^2 + 16 = 272.", hint_en:"n^2 + n", hint_hi:"n^2 + n" },
+      { cat:"Syllogism", text_en:"Statements: Only a few A are B. All B are C. No C is D. Conclusions: I. Some A are not D. II. All B can be D.", text_hi:"कथन: केवल कुछ A, B हैं। सभी B, C हैं। कोई C, D नहीं है। निष्कर्ष: I. कुछ A, D नहीं हैं। II. सभी B, D हो सकते हैं।", opts_en:["Only I follows","Only II follows","Both follow","Neither follows"], opts_hi:["केवल I अनुसरण करता है","केवल II अनुसरण करता है","दोनों अनुसरण करते हैं","कोई अनुसरण नहीं करता"], correct:0, correctAns:"Only I follows", explanation_en:"Since all B are C and no C is D, no B can be D. So II is wrong. I follows from A-B-C intersection.", explanation_hi:"चूंकि सभी B, C हैं और कोई C, D नहीं है, कोई B, D नहीं हो सकता। II गलत है। I, A-B-C प्रतिच्छेदन से अनुसरण करता है।", hint_en:"Check intersection of A with C.", hint_hi:"A और C के प्रतिच्छेदन की जाँच करें।" },
+      { cat:"Missing Number", text_en:"7, 13, 28, 55, 112, ?", text_hi:"7, 13, 28, 55, 112, ?", opts_en:["223","225","227","230"], opts_hi:["223","225","227","230"], correct:1, correctAns:"225", explanation_en:"Pattern: ×2 -1, ×2 +2, ×2 -1, ×2 +2... 7×2-1=13, 13×2+2=28, 28×2-1=55, 55×2+2=112, 112×2+1=225.", explanation_hi:"पैटर्न: ×2 -1, ×2 +2, ×2 -1, ×2 +2... 7×2-1=13, 13×2+2=28, 28×2-1=55, 55×2+2=112, 112×2+1=225।", hint_en:"Alternate operations.", hint_hi:"वैकल्पिक संक्रियाएँ।" },
+      { cat:"Blood Relation", text_en:"A + B means A is brother of B; A × B means A is father of B. Which shows P is grandson of R?", text_hi:"A + B का अर्थ A, B का भाई है; A × B का अर्थ A, B का पिता है। कौन दर्शाता है कि P, R का पोता है?", opts_en:["R × S × P","R + S × P","P × S + R","R × P + S"], opts_hi:["R × S × P","R + S × P","P × S + R","R × P + S"], correct:0, correctAns:"R × S × P", explanation_en:"R is father of S, S is father of P. So P is grandson of R.", explanation_hi:"R, S का पिता है; S, P का पिता है। अतः P, R का पोता है।", hint_en:"P's father's father is R.", hint_hi:"P के पिता के पिता R हैं।" },
+      { cat:"Venn Diagram", text_en:"Which diagram best represents: Engineers, Musicians, Females?", text_hi:"कौन सा आरेख सबसे अच्छा प्रतिनिधित्व करता है: इंजीनियर, संगीतकार, महिलाएं?", opts_en:["Three separate circles","Two intersecting, one separate","All three intersect","One inside another"], opts_hi:["तीन अलग वृत्त","दो प्रतिच्छेदित, एक अलग","तीनों प्रतिच्छेदित","एक दूसरे के अंदर"], correct:2, correctAns:"All three intersect", explanation_en:"Some females can be both engineers and musicians. All three categories can overlap.", explanation_hi:"कुछ महिलाएं इंजीनियर और संगीतकार दोनों हो सकती हैं। तीनों श्रेणियाँ ओवरलैप कर सकती हैं।", hint_en:"Think of overlapping professions.", hint_hi:"अतिव्यापी व्यवसायों के बारे में सोचें।" },
+      { cat:"Dictionary Order", text_en:"Arrange: 1. Honest 2. Honey 3. Honor 4. Horn 5. Horror", text_hi:"व्यवस्थित करें: 1. Honest 2. Honey 3. Honor 4. Horn 5. Horror", opts_en:["1,2,3,4,5","2,1,3,4,5","1,3,2,4,5","1,2,3,5,4"], opts_hi:["1,2,3,4,5","2,1,3,4,5","1,3,2,4,5","1,2,3,5,4"], correct:0, correctAns:"1,2,3,4,5", explanation_en:"Standard dictionary order: Honest, Honey, Honor, Horn, Horror.", explanation_hi:"मानक शब्दकोश क्रम: Honest, Honey, Honor, Horn, Horror।", hint_en:"Check 4th letter.", hint_hi:"चौथे अक्षर की जाँच करें।" },
+      { cat:"Mathematical Operations", text_en:"If '+' means '÷', '÷' means '-', '-' means '×', '×' means '+', then 12 + 6 ÷ 3 - 2 × 8 = ?", text_hi:"यदि '+' का अर्थ '÷', '÷' का अर्थ '-', '-' का अर्थ '×', '×' का अर्थ '+' है, तो 12 + 6 ÷ 3 - 2 × 8 = ?", opts_en:["2","4","10","12"], opts_hi:["2","4","10","12"], correct:1, correctAns:"4", explanation_en:"Replace: 12 ÷ 6 - 3 × 2 + 8. BODMAS: 2 - 6 + 8 = 4.", explanation_hi:"बदलें: 12 ÷ 6 - 3 × 2 + 8। BODMAS: 2 - 6 + 8 = 4।", hint_en:"Apply BODMAS after replacement.", hint_hi:"प्रतिस्थापन के बाद BODMAS लागू करें।" },
+      { cat:"Letter Series", text_en:"AZ, CX, EV, ?", text_hi:"AZ, CX, EV, ?", opts_en:["GT","HS","IR","FU"], opts_hi:["GT","HS","IR","FU"], correct:0, correctAns:"GT", explanation_en:"First letter: A(+2)C(+2)E(+2)G. Second letter: Z(-2)X(-2)V(-2)T.", explanation_hi:"पहला अक्षर: A(+2)C(+2)E(+2)G। दूसरा अक्षर: Z(-2)X(-2)V(-2)T।", hint_en:"+2 and -2 pattern.", hint_hi:"+2 और -2 पैटर्न।" },
+      { cat:"Odd One Out", text_en:"Find the odd one: 121, 169, 225, 289", text_hi:"विषम चुनें: 121, 169, 225, 289", opts_en:["121","169","225","289"], opts_hi:["121","169","225","289"], correct:2, correctAns:"225", explanation_en:"All are squares of prime numbers (11^2, 13^2, 17^2) except 225 (15^2).", explanation_hi:"225 (15^2) को छोड़कर सभी अभाज्य संख्याओं के वर्ग हैं (11^2, 13^2, 17^2)।", hint_en:"Check prime squares.", hint_hi:"अभाज्य वर्गों की जाँच करें।" },
+      { cat:"Seating Arrangement", text_en:"8 people in a circle facing center. A is 2nd to left of B. C is immediate right of A. D is opposite to C. Who is 2nd to right of D?", text_hi:"8 लोग केंद्र की ओर मुख करके एक वृत्त में। A, B के बाएँ से दूसरा। C, A के ठीक दाएँ। D, C के विपरीत। D के दाएँ से दूसरा कौन?", opts_en:["A","B","C","Cannot be determined"], opts_hi:["A","B","C","निर्धारित नहीं किया जा सकता"], correct:1, correctAns:"B", explanation_en:"Arrangement: Clockwise order -> A, C, ?, ?, D, ?, ?, B. D's 2nd right is B.", explanation_hi:"व्यवस्था: दक्षिणावर्त क्रम -> A, C, ?, ?, D, ?, ?, B। D के दाएँ से दूसरा B है।", hint_en:"Place A and B first with 2nd left condition.", hint_hi:"पहले A और B को दूसरे बाएँ की शर्त के साथ रखें।" },
+      { cat:"Mirror Image", text_en:"TERMINAL (Mirror placed to the right). Choose correct mirror image.", text_hi:"TERMINAL (दर्पण दाईं ओर रखा गया है)। सही दर्पण प्रतिबिंब चुनें।", opts_en:["LANIMRET","⅃AИIMЯƎT","T⅃AИIMЯƎ","ЯƎT⅃AИIM"], opts_hi:["LANIMRET","⅃AИIMЯƎT","T⅃AИIMЯƎ","ЯƎT⅃AИIM"], correct:1, correctAns:"⅃AИIMЯƎT", explanation_en:"Right mirror image reverses order and laterally inverts each letter.", explanation_hi:"दायाँ दर्पण प्रतिबिंब क्रम उलटता है और प्रत्येक अक्षर को पार्श्व रूप से उलटता है।", hint_en:"Reverse and invert letters.", hint_hi:"अक्षरों को उल्टा करें और पलटें।" },
+      { cat:"Matrix Coding", text_en:"In a matrix, WORD is coded as 2314. What is code for DROW?", text_hi:"एक मैट्रिक्स में, WORD को 2314 कोडित किया गया है। DROW के लिए कोड क्या है?", opts_en:["4132","1324","4231","3142"], opts_hi:["4132","1324","4231","3142"], correct:0, correctAns:"4132", explanation_en:"W=2, O=3, R=1, D=4. Reverse of WORD is DROW = 4132.", explanation_hi:"W=2, O=3, R=1, D=4। WORD का उल्टा DROW = 4132।", hint_en:"Reverse the given code.", hint_hi:"दिए गए कोड को उल्टा करें।" },
+      { cat:"Embedded Figure", text_en:"Find the option in which the question figure (Z shape) is embedded.", text_hi:"वह विकल्प खोजें जिसमें प्रश्न आकृति (Z आकार) सन्निहित है।", opts_en:["Option A","Option B","Option C","Option D"], opts_hi:["विकल्प A","विकल्प B","विकल्प C","विकल्प D"], correct:2, correctAns:"Option C", explanation_en:"The Z shape is hidden within the complex figure of Option C.", explanation_hi:"Z आकार विकल्प C की जटिल आकृति के भीतर छिपा है।", hint_en:"Look for diagonal lines forming Z.", hint_hi:"Z बनाने वाली विकर्ण रेखाओं को देखें।" },
+      { cat:"Paper Folding", text_en:"Square paper folded diagonally twice and two holes punched at the corner. How many holes when unfolded?", text_hi:"वर्गाकार कागज को दो बार तिरछा मोड़ा गया और कोने पर दो छेद किए गए। खोलने पर कितने छेद होंगे?", opts_en:["4","8","16","2"], opts_hi:["4","8","16","2"], correct:1, correctAns:"8", explanation_en:"Each fold doubles the holes. 2 folds -> 2^2 = 4 layers. 2 holes × 4 = 8 holes.", explanation_hi:"प्रत्येक मोड़ छेदों को दोगुना करता है। 2 मोड़ -> 2^2 = 4 परतें। 2 छेद × 4 = 8 छेद।", hint_en:"Each fold doubles the layers.", hint_hi:"प्रत्येक मोड़ परतों को दोगुना करता है।" },
+      { cat:"Directions", text_en:"A man walks 5km North, turns right walk 3km, turns right walk 5km. Distance from start?", text_hi:"एक आदमी 5 किमी उत्तर चलता है, दाएँ मुड़कर 3 किमी, दाएँ मुड़कर 5 किमी। आरंभ से दूरी?", opts_en:["3 km","5 km","8 km","0 km"], opts_hi:["3 किमी","5 किमी","8 किमी","0 किमी"], correct:0, correctAns:"3 km", explanation_en:"He is 3 km East from start point.", explanation_hi:"वह आरंभ बिंदु से 3 किमी पूर्व में है।", hint_en:"Draw the path.", hint_hi:"पथ बनाएं।" },
+      { cat:"Calendar", text_en:"If 1st Jan 2024 was Monday, what will be 1st Jan 2025?", text_hi:"यदि 1 जनवरी 2024 सोमवार था, तो 1 जनवरी 2025 को क्या होगा?", opts_en:["Tuesday","Wednesday","Thursday","Sunday"], opts_hi:["मंगलवार","बुधवार","गुरुवार","रविवार"], correct:1, correctAns:"Wednesday", explanation_en:"2024 is a leap year (+2 odd days). Monday + 2 = Wednesday.", explanation_hi:"2024 लीप वर्ष है (+2 विषम दिन)। सोमवार + 2 = बुधवार।", hint_en:"Leap year has 2 odd days.", hint_hi:"लीप वर्ष में 2 विषम दिन होते हैं।" },
+      { cat:"Clock", text_en:"Angle between hands at 4:20?", text_hi:"4:20 पर घड़ी की सुइयों के बीच का कोण?", opts_en:["0°","10°","20°","5°"], opts_hi:["0°","10°","20°","5°"], correct:1, correctAns:"10°", explanation_en:"Angle = |30H - (11/2)M| = |120 - 110| = 10°.", explanation_hi:"कोण = |30H - (11/2)M| = |120 - 110| = 10°।", hint_en:"Use formula: |30H - 5.5M|.", hint_hi:"सूत्र: |30H - 5.5M| का उपयोग करें।" },
+      { cat:"Statement & Conclusion", text_en:"Statement: Regular practice leads to success. Conclusion: All successful people practice regularly.", text_hi:"कथन: नियमित अभ्यास सफलता की ओर ले जाता है। निष्कर्ष: सभी सफल लोग नियमित अभ्यास करते हैं।", opts_en:["Follows","Does not follow","Probably follows","None"], opts_hi:["अनुसरण करता है","अनुसरण नहीं करता","संभवतः अनुसरण करता है","कोई नहीं"], correct:1, correctAns:"Does not follow", explanation_en:"Statement doesn't say practice is the ONLY way to success.", explanation_hi:"कथन यह नहीं कहता कि अभ्यास सफलता का एकमात्र तरीका है।", hint_en:"Check if statement implies 'only'.", hint_hi:"जाँचें कि क्या कथन 'केवल' का अर्थ लगाता है।" },
+      { cat:"Dice", text_en:"Two positions of dice: (1,2,3) and (3,4,5). Which number is opposite to 3?", text_hi:"पासे की दो स्थितियाँ: (1,2,3) और (3,4,5)। 3 के विपरीत कौन सी संख्या है?", opts_en:["1","2","4","6"], opts_hi:["1","2","4","6"], correct:3, correctAns:"6", explanation_en:"Adjacent to 3 are 1,2,4,5. So opposite must be 6.", explanation_hi:"3 के आसन्न 1,2,4,5 हैं। अतः विपरीत 6 होगी।", hint_en:"Find common number and its adjacents.", hint_hi:"उभयनिष्ठ संख्या और उसके आसन्न खोजें।" },
+      { cat:"Classification", text_en:"Snake, Lizard, Crocodile, Whale. Find odd one.", text_hi:"साँप, छिपकली, मगरमच्छ, व्हेल। विषम खोजें।", opts_en:["Snake","Lizard","Crocodile","Whale"], opts_hi:["साँप","छिपकली","मगरमच्छ","व्हेल"], correct:3, correctAns:"Whale", explanation_en:"Whale is a mammal; others are reptiles.", explanation_hi:"व्हेल एक स्तनपायी है; अन्य सरीसृप हैं।", hint_en:"Think biological classification.", hint_hi:"जैविक वर्गीकरण के बारे में सोचें।" },
+      { cat:"Word Formation", text_en:"Which word cannot be formed from 'INFLUENCE'?", text_hi:"'INFLUENCE' से कौन सा शब्द नहीं बनाया जा सकता?", opts_en:["FUEL","NICE","CLEAN","FINE"], opts_hi:["FUEL","NICE","CLEAN","FINE"], correct:2, correctAns:"CLEAN", explanation_en:"No 'A' in INFLUENCE.", explanation_hi:"INFLUENCE में 'A' नहीं है।", hint_en:"Check letters availability.", hint_hi:"अक्षरों की उपलब्धता जाँचें।" },
+      { cat:"Ranking", text_en:"In a row of 40, Ram is 13th from left. Position from right?", text_hi:"40 की पंक्ति में, राम बाएँ से 13वाँ है। दाएँ से स्थान?", opts_en:["27","28","26","29"], opts_hi:["27","28","26","29"], correct:1, correctAns:"28", explanation_en:"(40 - 13) + 1 = 28.", explanation_hi:"(40 - 13) + 1 = 28.", hint_en:"Use formula: Total - Left + 1.", hint_hi:"सूत्र: कुल - बायाँ + 1।" },
+      { cat:"Figural Series", text_en:"Which figure completes the series? (Rotation of 45° clockwise with increasing dots)", text_hi:"कौन सी आकृति श्रृंखला को पूरा करती है? (45° दक्षिणावर्त घूर्णन और बढ़ते बिंदुओं के साथ)", opts_en:["Fig A","Fig B","Fig C","Fig D"], opts_hi:["आकृति A","आकृति B","आकृति C","आकृति D"], correct:2, correctAns:"Fig C", explanation_en:"Follows rotation pattern and dot increment.", explanation_hi:"घूर्णन पैटर्न और बिंदु वृद्धि का अनुसरण करता है।", hint_en:"Observe rotation and count dots.", hint_hi:"घूर्णन देखें और बिंदु गिनें।" },
+      { cat:"Cause & Effect", text_en:"Statement: The price of vegetables has increased. Effect: People are buying less vegetables.", text_hi:"कथन: सब्जियों की कीमत बढ़ गई है। प्रभाव: लोग कम सब्जियाँ खरीद रहे हैं।", opts_en:["Cause is independent","Effect is the cause","Both are effects of common cause","Both are independent"], opts_hi:["कारण स्वतंत्र है","प्रभाव कारण है","दोनों सामान्य कारण के प्रभाव हैं","दोनों स्वतंत्र हैं"], correct:0, correctAns:"Cause is independent", explanation_en:"Price increase leads to reduced buying. Cause-effect relationship.", explanation_hi:"मूल्य वृद्धि से खरीद कम होती है। कारण-प्रभाव संबंध।", hint_en:"Check logical dependency.", hint_hi:"तार्किक निर्भरता की जाँच करें।" }
+    ];
+
+    if(QUESTIONS.length !== 25) console.error("SSC Question count mismatch: " + QUESTIONS.length);
+    const TOTAL_QS = 25;
+    const CORRECT_MARKS = 2;
+    const WRONG_MARKS = 0.5;
+
+    let appState = { userName: localStorage.getItem('ssc_reasoning_user') || '', answers: {}, markedSet: new Set(), visitedSet: new Set(), currentIdx: 0, timeLeft: 30 * 60, timerInterval: null, testActive: false, examSubmitted: false, reviewMode: false, currentLang: 'en' };
+
+    function t(key, q) {
+      if (!q) return '';
+      if (appState.currentLang === 'hi') return q[key+'_hi'] || q[key+'_en'] || '';
+      return q[key+'_en'] || '';
+    }
+
+    function calculatePercentile(score) { const maxScore = TOTAL_QS * CORRECT_MARKS; const minScore = -TOTAL_QS * WRONG_MARKS; let normalized = (score - minScore) / (maxScore - minScore); normalized = Math.min(1, Math.max(0, normalized)); return (Math.pow(normalized, 0.85) * 100).toFixed(2); }
+    function formatTimeSec(sec){ let m = Math.floor(sec/60); let s = sec % 60; return `${m}m ${s}s`; }
+    function getPerformanceTag(score) { if (score >= 45) return "🧠 SSC Champion"; if (score >= 35) return "💪 Excellent"; if (score >= 25) return "⚡ Good effort"; return "📉 Need more practice"; }
+    function speedAnalysis() { const attempted = Object.keys(appState.answers).length; const timeUsed = 1800 - appState.timeLeft; if (timeUsed <= 0) return "0 Q/min"; return (attempted / (timeUsed / 60)).toFixed(2) + " Q/min"; }
+    function estimateRank(percentile) { return Math.round((100 - parseFloat(percentile)) / 100 * 20000); }
+    function showLoading(msg) { document.getElementById('loadingMessage').innerText = msg; document.getElementById('loadingOverlay').classList.remove('hidden'); }
+    function hideLoading() { document.getElementById('loadingOverlay').classList.add('hidden'); }
+    function showToast(title, icon='success', timer=1800) { Swal.fire({ toast: true, position: 'top-end', icon, title, showConfirmButton: false, timer }); }
+    function updateAttemptStats() { const att = Object.keys(appState.answers).length; document.getElementById('attemptCount').innerText = att; document.getElementById('unansweredCount').innerText = TOTAL_QS - att; document.getElementById('trendMsg').innerHTML = att > 15 ? "🔥 Strong pace" : "⚡ Keep improving"; }
+    function persistLocal() { if (!appState.testActive || appState.reviewMode) return; const save = { answers: appState.answers, marked: Array.from(appState.markedSet), visited: Array.from(appState.visitedSet), currentIdx: appState.currentIdx, timeLeft: appState.timeLeft, userName: appState.userName, currentLang: appState.currentLang }; localStorage.setItem('ssc_reasoning_progress', JSON.stringify(save)); }
+    function loadSavedProgress() { const saved = localStorage.getItem('ssc_reasoning_progress'); if (saved) { try { const d = JSON.parse(saved); if (d.answers && Object.keys(d.answers).length) { appState.answers = d.answers; appState.markedSet = new Set(d.marked); appState.visitedSet = new Set(d.visited); appState.currentIdx = d.currentIdx; appState.timeLeft = d.timeLeft; appState.userName = d.userName || appState.userName; appState.currentLang = d.currentLang || 'en'; document.getElementById('resumeSection').classList.remove('hidden'); } } catch(e){} } }
+    function startTimerUI() { if (appState.timerInterval) clearInterval(appState.timerInterval); appState.timerInterval = setInterval(() => { if (!appState.testActive || appState.reviewMode) return; if (appState.timeLeft <= 0) { clearInterval(appState.timerInterval); finishExamAuto(); } else { appState.timeLeft--; const mins = Math.floor(appState.timeLeft / 60); const secs = appState.timeLeft % 60; document.getElementById('liveTimer').innerText = `${mins}:${secs.toString().padStart(2,'0')}`; persistLocal(); } }, 1000); }
+    async function finishExamAuto() { if (appState.testActive && !appState.examSubmitted) await submitMockExam(); }
+    function renderPaletteGrid() { const grid = document.getElementById('paletteGrid'); grid.innerHTML = ''; for (let i=0; i<TOTAL_QS; i++) { const btn = document.createElement('div'); btn.className = 'pal-num'; btn.innerText = i+1; if (appState.answers[i] !== undefined) btn.classList.add('pal-answered'); else if (appState.markedSet.has(i)) btn.classList.add('pal-marked'); else if (appState.visitedSet.has(i)) btn.classList.add('pal-visited'); if (i === appState.currentIdx) btn.classList.add('pal-current'); btn.onclick = () => { appState.currentIdx = i; renderCurrentQuestion(); }; grid.appendChild(btn); } }
+
+    function setActiveLangButtons(lang) {
+      document.querySelectorAll('#langSelectorTest .lang-btn, #langSelectorWelcome .lang-btn').forEach(b => {
+        b.classList.toggle('active-lang', b.dataset.lang === lang);
+      });
+    }
+
+    function renderCurrentQuestion() { if ((!appState.testActive && !appState.reviewMode && !appState.examSubmitted)) return; const q = QUESTIONS[appState.currentIdx]; appState.visitedSet.add(appState.currentIdx); document.getElementById('currentQno').innerText = appState.currentIdx+1; document.getElementById('questionText').innerHTML = t('text', q); document.getElementById('sectionLabel').innerHTML = q.cat; document.getElementById('chapterTagDisplay').innerHTML = `🧠 ${q.cat}`; const optsDiv = document.getElementById('optionsList'); optsDiv.innerHTML = ''; 
+      const opts = t('opts', q); 
+      if (Array.isArray(opts)) {
+        opts.forEach((opt, idx) => { let extraClass = ""; if (appState.reviewMode) { if (idx === q.correct) extraClass = "correct-opt"; if (appState.answers[appState.currentIdx] === idx && idx !== q.correct) extraClass = "wrong-opt"; } else { if (appState.answers[appState.currentIdx] === idx) extraClass = "active-opt"; } const optDiv = document.createElement('div'); optDiv.className = `option-item ${extraClass}`; optDiv.innerHTML = `<div class="opt-letter">${String.fromCharCode(65+idx)}</div><div style="flex:1">${opt}</div>`; if (!appState.reviewMode) { optDiv.onclick = () => { if (appState.testActive) { appState.answers[appState.currentIdx] = idx; renderCurrentQuestion(); updateAttemptStats(); showToast("✅ Answer saved", "success", 600); persistLocal(); } }; } optsDiv.appendChild(optDiv); });
+      }
+      if (appState.reviewMode) { const expDiv = document.createElement("div"); expDiv.style.marginTop = "12px"; expDiv.style.padding = "12px"; expDiv.style.borderRadius = "16px"; expDiv.style.background = "#eef2ff"; if (document.body.classList.contains('dark')) expDiv.style.background = "#1e293b"; expDiv.innerHTML = `<strong>📘 Explanation:</strong><br>${t('explanation', q)}<br><button id="exitReviewBtn" class="btn-block" style="margin-top:12px;">🔙 Exit Review</button>`; optsDiv.appendChild(expDiv); document.getElementById('exitReviewBtn')?.addEventListener('click',()=>{ appState.reviewMode=false; window.location.reload(); }); } renderPaletteGrid(); updateAttemptStats(); if(!appState.reviewMode) persistLocal(); }
+    function navigateQuestion(delta) { let newIdx = appState.currentIdx + delta; if (newIdx >= 0 && newIdx < TOTAL_QS) { appState.currentIdx = newIdx; renderCurrentQuestion(); } else showToast(delta>0 ? "📌 Last question" : "📌 First question", "info"); }
+    function showHint() { if(appState.reviewMode) return; const q = QUESTIONS[appState.currentIdx]; Swal.fire({ title: '💡 Smart Hint', html: `<div style="text-align:left;"><p><strong>Q${appState.currentIdx+1}:</strong> ${t('text', q)}</p><p>🔍 ${t('hint', q) || 'Think conceptually'}</p><p>📚 ${q.cat}</p></div>`, icon: 'info' }); }
+    function jumpToUnanswered() { for (let i=0;i<TOTAL_QS;i++) if (appState.answers[i]===undefined) { appState.currentIdx=i; renderCurrentQuestion(); showToast(`🎯 Q ${i+1}`,"info"); return; } showToast("🎉 All answered!","success"); }
+    function jumpToMarked() { let arr=Array.from(appState.markedSet); if(!arr.length){ showToast("⚠️ No marked","info"); return; } let next=arr.find(idx=>idx>appState.currentIdx)??arr[0]; appState.currentIdx=next; renderCurrentQuestion(); showToast(`🏷️ Marked Q${next+1}`,"info"); }
+    async function submitScoreToBackend(score, correct, wrong, accuracy) { try { await fetch(APPS_SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ name:appState.userName, score, correct, wrong, accuracy, testMode:'SSC_HARD_MOCK', testCode: CURRENT_TEST_CODE, testName: CURRENT_TEST_NAME, totalQuestions:TOTAL_QS, difficulty:'Hard', section:'Reasoning' }) }); } catch(e){} }
+    async function submitMockExam() { if(!appState.testActive) return; showLoading("🧠 Evaluating SSC Reasoning..."); appState.testActive=false; appState.examSubmitted=true; clearInterval(appState.timerInterval); let correct=0,wrong=0; for(let i=0;i<TOTAL_QS;i++){ const ans=appState.answers[i]; if(ans!==undefined) { ans===QUESTIONS[i].correct ? correct++ : wrong++; } } const score=correct*CORRECT_MARKS - wrong*WRONG_MARKS; const accuracy=correct+wrong===0?0:((correct/(correct+wrong))*100).toFixed(1); await submitScoreToBackend(score,correct,wrong,accuracy); localStorage.removeItem('ssc_reasoning_progress'); hideLoading(); showResultScreen(score,correct,wrong,accuracy); }
+    function showResultScreen(score,correct,wrong,acc) { document.getElementById('testPanel').classList.add('hidden'); const resDiv=document.getElementById('resultPanel'); resDiv.classList.remove('hidden'); const percentile = calculatePercentile(score); const perfTag = getPerformanceTag(score); const timeUsedSec = 1800 - appState.timeLeft; const speed = speedAnalysis(); const rankEst = estimateRank(percentile); resDiv.innerHTML=`<div class="card-header">🧠 SSC Reasoning Scorecard</div><div style="padding:24px; text-align:center;"><div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;"><div><h3>🏆 Score</h3><span class="result-highlight">${score}</span></div><div><h3>✅ Correct</h3><span style="color:#10b981; font-size:1.8rem;">${correct}</span></div><div><h3>❌ Wrong</h3><span style="color:#ef4444; font-size:1.8rem;">${wrong}</span></div><div><h3>🎯 Accuracy</h3><span style="font-size:1.8rem;">${acc}%</span></div><div><h3>📊 Percentile</h3><span style="font-size:1.8rem; color:#0ea5e9;">${percentile}%</span></div><div><h3>📈 Rank Est.</h3><span style="font-size:1.2rem;">#${rankEst}</span></div><div><h3>⏱️ Time Used</h3><span>${formatTimeSec(timeUsedSec)}</span></div><div><h3>⚡ Speed</h3><span>${speed}</span></div></div><h3 style="margin-top:12px;">${perfTag}</h3><div class="action-row" style="margin-top:24px;"><button id="pdfReportBtn" class="action-btn primary-btn">📄 PDF Report</button><button id="sectionalAnalysisBtn" class="action-btn" style="background:#1e3a8a;color:white;">📊 Sectional</button><button id="exportFullCsvBtn" class="action-btn">📎 Full CSV</button><button id="exportWrongCsvBtn" class="action-btn">⚠️ Wrong CSV</button><button id="leaderboardResultBtn" class="action-btn" style="background:#d97706;color:white;">🏆 Leaderboard</button><button id="reviewTestBtn" class="action-btn" style="background:#0ea5e9;color:white;">🔍 Review Answers</button><button id="newTestBtn" class="action-btn">🔄 New Test</button></div></div>`; 
+      document.getElementById('pdfReportBtn').onclick = () => { const { jsPDF } = window.jspdf; const doc = new jsPDF(); doc.setFontSize(16); doc.text("SSC Reasoning Report", 20, 20); doc.setFontSize(12); doc.text(`Name: ${appState.userName}`, 20, 35); doc.text(`Score: ${score}`, 20, 45); doc.text(`Percentile: ${percentile}%`, 20, 55); doc.save(`SSC_Reasoning_${appState.userName}.pdf`); };
+      document.getElementById('sectionalAnalysisBtn').onclick=()=>{ let cats={}; for(let i=0;i<TOTAL_QS;i++){ let c=QUESTIONS[i].cat; if(!cats[c]) cats[c]={c:0,w:0,u:0}; let a=appState.answers[i]; if(a!==undefined) a===QUESTIONS[i].correct?cats[c].c++:cats[c].w++; else cats[c].u++; } let html='<h3>Sectional Analysis</h3>'; for(let k in cats){ html+=`<div><strong>${k}</strong> ✅${cats[k].c} ❌${cats[k].w} ⚪${cats[k].u}</div>`; } Swal.fire({title:'SSC Sectionals',html:`${html}<button id="closeSecBtn" class="btn-block">Close</button>`,showConfirmButton:false,didRender:()=>document.getElementById('closeSecBtn')?.addEventListener('click',()=>Swal.close())}); };
+      document.getElementById('exportFullCsvBtn').onclick=()=>exportCSV(false); document.getElementById('exportWrongCsvBtn').onclick=()=>exportCSV(true); document.getElementById('leaderboardResultBtn').onclick=()=>renderLeaderboardModal(); document.getElementById('reviewTestBtn').onclick = () => { appState.reviewMode = true; appState.testActive = false; document.getElementById('resultPanel').classList.add('hidden'); document.getElementById('testPanel').classList.remove('hidden'); renderCurrentQuestion(); }; document.getElementById('newTestBtn').onclick=()=>window.location.reload(); }
+    function exportCSV(onlyWrong=false) { let rows=[["Q#","Question","Your","Correct","Status","Topic"]]; for(let i=0;i<TOTAL_QS;i++){ const q=QUESTIONS[i]; let ua=appState.answers[i]; let uaText=ua!==undefined ? (Array.isArray(t('opts',q)) ? t('opts',q)[ua] : "NA") : "NA"; let status=ua===undefined?"Unanswered":ua===q.correct?"Correct":"Wrong"; if(onlyWrong && status!=="Wrong") continue; rows.push([i+1, t('text',q), uaText, q.correctAns, status, q.cat]); } let csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n'); const blob=new Blob(["\uFEFF"+csv],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=onlyWrong?`wrong_ssc_${appState.userName}.csv`:`full_ssc_${appState.userName}.csv`; a.click(); URL.revokeObjectURL(a.href); }
+    async function fetchLeaderboard() { try { showLoading("Leaderboard..."); const res=await fetch(`${APPS_SCRIPT_URL}?action=leaderboard&testCode=${CURRENT_TEST_CODE}`); const data=await res.json(); hideLoading(); return Array.isArray(data)?data:[]; } catch(e){ hideLoading(); return []; } }
+    async function renderLeaderboardModal() { let data=await fetchLeaderboard(); if(!data.length) data=[{name:"SSC Topper",score:48},{name:"Reasoning Pro",score:45}]; data.sort((a,b)=>b.score-a.score); let top50 = data.slice(0,50); let html=`<div><h3>🏆 SSC Reasoning Leaderboard</h3><div style="max-height:400px; overflow-y:auto;"><table style="width:100%; border-collapse:collapse;"><tr><th>Rank</th><th>Name</th><th>Score</th></tr>`; top50.forEach((e,i)=>html+=`<tr><td>${i+1}</td><td>${e.name||"Anonymous"}</td><td>${e.score}</td></tr>`); html+=`</table></div><button id="closeLBGlobal" class="btn-block" style="margin-top:12px;">Close</button></div>`; Swal.fire({title:'',html,showConfirmButton:false,didRender:()=>document.getElementById('closeLBGlobal')?.addEventListener('click',()=>Swal.close())}); }
+
+    function switchLanguage(lang) {
+      appState.currentLang = lang;
+      setActiveLangButtons(lang);
+      if (appState.testActive || appState.reviewMode) renderCurrentQuestion();
+      persistLocal();
+    }
+
+    function init() {
+      document.getElementById('darkModeToggle').onclick=()=>{ document.body.classList.toggle('dark'); document.getElementById('darkModeToggle').innerHTML=document.body.classList.contains('dark')?'<i class="fas fa-sun"></i>':'<i class="fas fa-moon"></i>'; };
+      document.querySelectorAll('#langSelectorWelcome .lang-btn').forEach(b => b.onclick = (e) => switchLanguage(e.target.closest('.lang-btn').dataset.lang));
+      document.querySelectorAll('#langSelectorTest .lang-btn').forEach(b => b.onclick = (e) => switchLanguage(e.target.closest('.lang-btn').dataset.lang));
+      setActiveLangButtons(appState.currentLang);
+
+      document.getElementById('proceedToInstBtn').onclick=()=>{ const name=document.getElementById('candidateNameField').value.trim(); if(!name){ showToast("⚠️ Enter name","warning"); return; } appState.userName=name; localStorage.setItem('ssc_reasoning_user',name); document.getElementById('headerNameDisplay').innerHTML=`<i class="fas fa-user"></i> ${name.substring(0,15)}`; document.getElementById('welcomePanel').classList.add('hidden'); document.getElementById('instructionsPanel').classList.remove('hidden'); };
+      document.getElementById('confirmStartExam').onclick=()=>{ appState.testActive=true; appState.examSubmitted=false; appState.reviewMode=false; appState.answers={}; appState.markedSet.clear(); appState.visitedSet.clear(); appState.currentIdx=0; appState.timeLeft=30*60; localStorage.removeItem('ssc_reasoning_progress'); document.getElementById('welcomePanel').classList.add('hidden'); document.getElementById('instructionsPanel').classList.add('hidden'); document.getElementById('testPanel').classList.remove('hidden'); startTimerUI(); renderCurrentQuestion(); updateAttemptStats(); };
+      document.getElementById('backToWelcomeBtn').onclick=()=>{ document.getElementById('welcomePanel').classList.remove('hidden'); document.getElementById('instructionsPanel').classList.add('hidden'); };
+      document.getElementById('prevQMobile').onclick=()=>navigateQuestion(-1); document.getElementById('nextQMobile').onclick=()=>navigateQuestion(1); document.getElementById('markReviewMobile').onclick=()=>{ if(appState.testActive && !appState.reviewMode){ appState.markedSet.has(appState.currentIdx)?appState.markedSet.delete(appState.currentIdx):appState.markedSet.add(appState.currentIdx); renderPaletteGrid(); } }; document.getElementById('hintBtnMobile').onclick=()=>showHint(); document.getElementById('clearMobile').onclick=()=>{ if(appState.testActive && !appState.reviewMode){ delete appState.answers[appState.currentIdx]; renderCurrentQuestion(); updateAttemptStats(); } }; document.getElementById('saveAndNextMobile').onclick=()=>{ if(appState.answers[appState.currentIdx]!==undefined) navigateQuestion(1); else showToast("⚠️ Select an option","error"); }; document.getElementById('finalSubmitTestBtn').onclick=()=>{ if(appState.testActive) Swal.fire({ title:"Submit?", text:"You cannot edit later.", icon:"question", showCancelButton:true }).then(r=>{ if(r.isConfirmed) submitMockExam(); }); }; document.getElementById('pauseSaveBtn').onclick=()=>{ persistLocal(); showToast("💾 Progress saved","success"); }; document.getElementById('fullScreenBtn').onclick=()=>{ if(!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }; document.getElementById('quickNavBtn').onclick=()=>jumpToUnanswered(); document.getElementById('jumpMarkedBtn').onclick=()=>jumpToMarked(); document.getElementById('viewLiveLeaderboardBtn').onclick=()=>renderLeaderboardModal(); document.getElementById('resumeMockBtn').onclick=()=>{ const saved=localStorage.getItem('ssc_reasoning_progress'); if(saved){ const d=JSON.parse(saved); appState.answers=d.answers; appState.markedSet=new Set(d.marked); appState.visitedSet=new Set(d.visited); appState.currentIdx=d.currentIdx; appState.timeLeft=d.timeLeft; appState.userName=d.userName; appState.currentLang = d.currentLang || 'en'; setActiveLangButtons(appState.currentLang); appState.testActive=true; appState.reviewMode=false; document.getElementById('headerNameDisplay').innerHTML=`<i class="fas fa-user"></i> ${appState.userName.substring(0,15)}`; document.getElementById('welcomePanel').classList.add('hidden'); document.getElementById('testPanel').classList.remove('hidden'); renderCurrentQuestion(); startTimerUI(); updateAttemptStats(); } else showToast("⚠️ No saved progress","error"); }; document.getElementById('quickStatsBtn').onclick = () => showToast("📈 Complete test to view detailed stats", "info"); document.getElementById('floatPrevBtn').onclick=()=>navigateQuestion(-1); document.getElementById('floatNextBtn').onclick=()=>navigateQuestion(1);
+      loadSavedProgress(); if(appState.userName){ document.getElementById('headerNameDisplay').innerHTML=`<i class="fas fa-user"></i> ${appState.userName.substring(0,15)}`; document.getElementById('candidateNameField').value=appState.userName; }
+    }
+    init();
+  })();
+</script>
+</body>
+</html>
